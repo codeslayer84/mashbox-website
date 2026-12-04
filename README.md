@@ -92,8 +92,10 @@ link with `id="apply-mail"`, so it is written once on each page that has the for
   to or stored by the site. The form is hidden until the script shows it, so without scripts the visitor sees only
   the plain "write to" link. It is for questions, problems and feedback; it no longer asks for access to anything.
 - **The only link to another host is the Download link on `download.html`**, to GitHub. It is a plain link: the page
-  loads nothing from GitHub, so the site makes no requests to other hosts and the footer says so truthfully. No
-  analytics (GoatCounter is Jacob's decision, not made), no external fonts, no badges or images from GitHub.
+  loads nothing from GitHub. **The one request to another host is GoatCounter (Jacob's decision, 2026-12-04):** every page
+  ends with the snippet that loads `gc.zgo.at/count.js` and reports to `mashbox.goatcounter.com`; the footer, `privacy.html`
+  ("This website") say so. If the counter is removed, put the "no requests to other sites" sentences back. No other
+  analytics, no external fonts, no badges or images from GitHub.
 - Caching: GitHub Pages lets browsers keep files for 10 minutes, so every page loads `site.css` and the scripts with
   the same `?v=2026120401`. Change that value in every file (search for `?v=`; the script above lists them) whenever
   the CSS or a script changes.
