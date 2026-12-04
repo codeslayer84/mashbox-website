@@ -13,7 +13,7 @@
 
 cd "$(dirname "$0")/.." || exit 2
 FINAL=0; [ "$1" = "--final" ] && FINAL=1
-PAGES="index.html how-it-works.html privacy.html about.html download.html"
+PAGES="index.html how-it-works.html privacy.html about.html access.html"
 problems=0
 fail() { echo "  PROBLEM: $1"; problems=$((problems + 1)); }
 
@@ -70,9 +70,9 @@ rel404=$(grep -c '\(href\|src\)="\(assets/\|index.html\)' 404.html)
 [ "$rel404" = 0 ] || fail "404.html still has $rel404 relative link(s)"
 echo "  404.html: $n404 absolute link(s), no relative ones"
 
-# CONTACT-ADDRESS: the apply-mail link (href and text) on index and about, and the question link on privacy and download: 2 each.
+# CONTACT-ADDRESS: the apply-mail link (href and text) on index and about, and the question link on privacy and access: 2 each.
 addr=""
-for p in index.html about.html privacy.html download.html; do
+for p in index.html about.html privacy.html access.html; do
   m=$(sed -n 's|.*href="mailto:\([^"]*\)".*|\1|p' "$p" | sort -u)
   t=$(grep -c "mailto:" "$p")
   [ "$(echo "$m" | grep -c .)" = 1 ] || fail "$p: mail links point at different addresses: $(echo "$m" | tr '\n' ' ')"
