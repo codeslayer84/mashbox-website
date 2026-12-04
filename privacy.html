@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and anonymisation · Mashbox</title>
+<meta name="description" content="Everything runs on your computer and nothing is detected for you. What Mashbox hides, what it does not, and why voice disguise is not reliable anonymisation.">
+<link rel="canonical" href="https://codeslayer84.github.io/mashbox-website/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mashbox">
+<meta property="og:url" content="https://codeslayer84.github.io/mashbox-website/privacy.html">
+<meta property="og:title" content="Privacy and anonymisation · Mashbox">
+<meta property="og:description" content="Everything runs on your computer and nothing is detected for you. What Mashbox hides, what it does not, and why voice disguise is not reliable anonymisation.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://codeslayer84.github.io/mashbox-website/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A round cartoon face from an invented demo clip, split down the middle by a white line: the original on the left, the same frame in large mosaic blocks on the right.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=2026120401">
+<script src="assets/theme.js?v=2026120401"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mashbox, home"><img src="assets/img/icon-192.png" alt="" width="30" height="30">Mashbox</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="about.html">About</a>
+      <a href="download.html">Download</a>
+      <a href="index.html#apply">Contact</a>
+      <button class="theme-toggle" type="button" hidden data-to-dark="Switch to dark mode" data-to-light="Switch to light mode" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="wrap page-head">
+  <p class="eyebrow">Privacy and anonymisation</p>
+  <h1>Your recordings stay on your computer</h1>
+  <p>Mashbox is for showing recordings without showing who is in them. This page says what it does with your files, what it hides and does not hide, and what you still have to check yourself.</p>
+</div>
+
+<div class="wrap">
+  <p class="note"><strong>The short version.</strong> Mashbox hides what you tell it to hide, where you tell it to, and nothing else. It does not find faces or voices. Whatever you export, look at it, and listen to it, before you share it.</p>
+</div>
+
+<section class="stage" aria-labelledby="where-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <h2 id="where-h">What happens to your files</h2>
+      <ul>
+        <li><strong>Mashbox has no telemetry and no accounts, and uses the internet for one thing only.</strong> If you click “Download ffmpeg” and confirm, it fetches ffmpeg, the free program it needs and does not include, from the vendor’s server. It is an ordinary download: that server sees your internet address and which file you ask for (so also whether you have a Windows PC or a Mac, with an Intel or an Apple chip), and nothing else about you, your computer or your recordings is sent. Your recordings, your settings and how you use Mashbox are never sent anywhere.</li>
+        <li>Recordings, projects, presets and exports are files on your own computer. The recording you open is only read; an export is a new file.</li>
+        <li>Mashbox does not check where you save an export. If you save into a folder that a sync service such as a cloud drive watches, that service uploads the file. That is the service's doing, not Mashbox's, so choose the folder with that in mind.</li>
+        <li>Mashbox remembers the paths of the last few projects you opened, in the app's local storage on your computer.</li>
+      </ul>
+      <h3>Getting Mashbox itself</h3>
+      <p>You download Mashbox with your browser, from the <a href="download.html">download page</a>, which links to GitHub. That is your browser's own visit to GitHub, outside Mashbox, and GitHub's terms and privacy policy apply there. This website loads nothing from GitHub until you click the link.</p>
+      <h3>Preview files in a local cache</h3>
+      <p>To make the preview smooth, Mashbox keeps some helper files in a local cache folder: proxies (low-resolution copies for playback), the waveform of a recording and the sound used in the preview. They are made from your recordings and stay on your computer. “Delete all preview files” in the app removes them, and it touches only these files, never a recording.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage sand" aria-labelledby="hide-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <h2 id="hide-h">What is hidden is what you chose to hide</h2>
+      <p>Regions and audio ranges are manual. Mashbox does not detect faces, people, speech or names, and it does not follow anyone through the picture. So:</p>
+      <ul>
+        <li>A person is hidden only where the filter chain reaches them. If you have any “filter inside” region, that is only inside those regions; if you have only “keep original” regions, it is everywhere outside them. If someone moves out of a region between two keyframes, they are no longer covered.</li>
+        <li>Every filter hides some things and not others, and how much depends on its settings. A mosaic with small blocks can leave a face recognisable.</li>
+        <li>The soft edge of a keep-original region leaves its rim partly filtered. Set the soft edge to 0, or make the region a little larger than what it protects, if the edge matters.</li>
+        <li>People can be recognised by more than their faces and voices: by clothing, by what is said, by where the recording was made. Mashbox does not touch those unless you do.</li>
+        <li>The preview approximates the export, especially at Half or Quarter quality. <strong>Check the exported file itself</strong>, all the way through.</li>
+      </ul>
+      <p>Mashbox helps you do this work carefully. The decision that a recording is safe to show is yours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage" aria-labelledby="sound-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <h2 id="sound-h">Sound</h2>
+      <ul>
+        <li><strong>Mute and Bleep are the safe modes.</strong> Inside an audio range, nothing of the original sound is left. They are applied only to the stretches you set.</li>
+        <li><strong>Voice disguise is not reliable anonymisation.</strong> It changes a voice's character while keeping the words, timing and intonation, so a speaker may be harder to recognise, but the words are still there and the voice may still be recognised. It has not yet been tried on real speech, and nobody has tested whether it holds up against someone trying to recognise the speaker. Use it, if at all, as an extra, not instead of Mute or Bleep.</li>
+        <li>The words themselves can identify a person. Only Mute and Bleep remove them.</li>
+        <li>Spatial (ambisonic) sound is not rotated when you cut a flat view from a 360° recording, and Mashbox says so in the app.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stage sand" aria-labelledby="files-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <h2 id="files-h">What is inside the files Mashbox writes</h2>
+      <h3>Exports</h3>
+      <ul>
+        <li>The tags a camera or app wrote into the recording, such as a location (GPS) or a title, are not copied into the export. This covers the file's own tags and its sound track's tags.</li>
+        <li><strong>Chapters are kept, with their titles.</strong> If the recording has chapter markers and a title names a person or a place, it is still in the export. Check for it.</li>
+        <li>The export is a new file made from the original at full resolution, never from a proxy.</li>
+      </ul>
+      <h3>Project files and presets</h3>
+      <ul>
+        <li>Neither contains any video or sound.</li>
+        <li>A <strong>project file</strong> (<code>.mashbox</code>) holds the path of the recording and the names of your regions, exactly as you typed them. A path often contains a person's name or a project name, and a region can be named after the person it covers. Do not share a project file without looking at it, and name regions neutrally.</li>
+        <li>A <strong>preset</strong> holds the filter chain, regions (with their names as typed), flat view and the voice-disguise amounts. It holds no video, no path, no trim and no audio ranges.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="stage" aria-labelledby="site-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <h2 id="site-h">This website</h2>
+      <ul>
+        <li>No cookies, no counters, and no requests to other sites; the fonts are served from this site.</li>
+        <li>The light and dark button remembers your choice in your browser's local storage. Nothing is sent anywhere.</li>
+        <li>The contact form writes an e-mail in your own mail program. This site stores nothing. Do not attach recordings.</li>
+      </ul>
+      <h3>Questions</h3>
+      <p>Write to <a href="mailto:jdavidsen@ikk.aau.dk">jdavidsen@ikk.aau.dk</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jacob Davidsen · Department of Culture and Communication, Aalborg University</p>
+    <p>This site sets no cookies and makes no requests to other sites.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Mashbox</title>
+<meta name="description" content="A research tool from Aalborg University, in alpha: an early release for macOS and Windows that you can download.">
+<link rel="canonical" href="https://codeslayer84.github.io/mashbox-website/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mashbox">
+<meta property="og:url" content="https://codeslayer84.github.io/mashbox-website/about.html">
+<meta property="og:title" content="About · Mashbox">
+<meta property="og:description" content="A research tool from Aalborg University, in alpha: an early release for macOS and Windows that you can download.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://codeslayer84.github.io/mashbox-website/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A round cartoon face from an invented demo clip, split down the middle by a white line: the original on the left, the same frame in large mosaic blocks on the right.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=2026120401">
+<script src="assets/theme.js?v=2026120401"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mashbox, home"><img src="assets/img/icon-192.png" alt="" width="30" height="30">Mashbox</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="download.html">Download</a>
+      <a href="index.html#apply">Contact</a>
+      <button class="theme-toggle" type="button" hidden data-to-dark="Switch to dark mode" data-to-light="Switch to light mode" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="wrap page-head">
+  <p class="eyebrow">About</p>
+  <h1>A tool made for researchers</h1>
+  <p>Mashbox is made at Aalborg University, for researchers who work with video recordings and need to show or share them without showing who is in them.</p>
+</div>
+
+<section class="stage" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <h2 id="who-h">Who</h2>
+      <p>Mashbox is made by Jacob Davidsen at the Department of Culture and Communication, Aalborg University. It grows out of research on video and 360° video, and it is built for the same kind of work: recordings of people, used in analysis, teaching and talks.</p>
+      <p>The source code is not public and stays private. Mashbox is all rights reserved: the terms of use are included in the <a href="download.html">download</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage sand" aria-labelledby="status-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">Where it stands</p>
+      <h2 id="status-h">Alpha</h2>
+      <p>Mashbox is in alpha, an early release. It changes often, and what researchers tell us shapes what comes next. It comes without warranty.</p>
+    </div>
+    <ul class="runs">
+      <li><b>macOS</b><span class="tag">Now</span><span>Download available. Tried on a Mac with an Apple chip; Intel Macs have not been tried.</span></li>
+      <li><b>Windows</b><span class="tag">Now</span><span>Download available. Tried on one Windows 11 computer.</span></li>
+      <li><b>Signed installers</b><span class="tag later">Not yet</span><span>The builds are not signed, so your computer warns you when you open them. The <a href="download.html#unsigned">download page</a> says what to do.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section ask" id="apply" aria-labelledby="apply-h">
+  <div class="wrap apply">
+    <div class="section-head">
+      <p class="eyebrow">Contact</p>
+      <h2 id="apply-h">Questions, problems, feedback</h2>
+      <p>Ask for help, report what went wrong, or tell us what you used Mashbox for.</p>
+    </div>
+    <form id="apply-form" class="apply-form" method="post" hidden data-subject="Mashbox: question or feedback">
+      <div class="field-row">
+        <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" data-label="Your name"></label>
+        <label class="field"><span>Institution and group</span><input name="institution" type="text" autocomplete="organization" data-label="Institution and group"></label>
+      </div>
+      <label class="field"><span>Your question or message <em>(required)</em></span><textarea name="use" rows="4" required placeholder="For example: a question about regions on a 360° video, what went wrong, or what you used Mashbox for" data-label="Your question or message"></textarea></label>
+      <div class="field-row">
+        <fieldset class="field choice" data-label="What kind of video?">
+          <legend>What kind of video?</legend>
+          <label><input type="radio" name="kind" value="2D"> 2D</label>
+          <label><input type="radio" name="kind" value="360°"> 360°</label>
+          <label><input type="radio" name="kind" value="Both"> Both</label>
+        </fieldset>
+        <fieldset class="field choice" data-label="Your computer">
+          <legend>Your computer</legend>
+          <label><input type="radio" name="computer" value="Mac"> Mac</label>
+          <label><input type="radio" name="computer" value="Windows"> Windows</label>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <button class="button" type="submit">Write the e-mail</button>
+        <span class="apply-note">The button opens your own mail program with an e-mail filled in from your answers. This site stores nothing. Don't attach recordings.</span>
+      </div>
+      <p id="apply-done" class="apply-done" hidden>Your mail program should now be open with the message. If nothing happened, write directly to the address below.</p>
+    </form>
+    <p class="apply-alt">Questions? Write directly to <a id="apply-mail" href="mailto:jdavidsen@ikk.aau.dk">jdavidsen@ikk.aau.dk</a>.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jacob Davidsen · Department of Culture and Communication, Aalborg University</p>
+    <p>This site sets no cookies and makes no requests to other sites.</p>
+  </div>
+</footer>
+<script src="assets/apply.js?v=2026120401" defer></script>
+</body>
+</html>

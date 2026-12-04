@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Mashbox works · Mashbox</title>
+<meta name="description" content="The steps in Mashbox, from opening a recording to export: trim, filters, regions, flat view from 360° video, audio ranges, presets and projects.">
+<link rel="canonical" href="https://codeslayer84.github.io/mashbox-website/how-it-works.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mashbox">
+<meta property="og:url" content="https://codeslayer84.github.io/mashbox-website/how-it-works.html">
+<meta property="og:title" content="How Mashbox works · Mashbox">
+<meta property="og:description" content="The steps in Mashbox, from opening a recording to export: trim, filters, regions, flat view from 360° video, audio ranges, presets and projects.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://codeslayer84.github.io/mashbox-website/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A round cartoon face from an invented demo clip, split down the middle by a white line: the original on the left, the same frame in large mosaic blocks on the right.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css?v=2026120401">
+<script src="assets/theme.js?v=2026120401"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mashbox, home"><img src="assets/img/icon-192.png" alt="" width="30" height="30">Mashbox</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
+      <a href="download.html">Download</a>
+      <a href="index.html#apply">Contact</a>
+      <button class="theme-toggle" type="button" hidden data-to-dark="Switch to dark mode" data-to-light="Switch to light mode" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="wrap page-head">
+  <p class="eyebrow">How it works</p>
+  <h1>From a recording to an export</h1>
+  <p>You open a video, choose what to keep, decide what is changed or hidden and where, and export a new file. The recording you opened is never altered. All of it happens on your own computer.</p>
+</div>
+
+<div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#open">Open</a></li>
+      <li><a href="#trim">Trim</a></li>
+      <li><a href="#filters">Filter chain</a></li>
+      <li><a href="#regions">Regions</a></li>
+      <li><a href="#flat-view">Flat view</a></li>
+      <li><a href="#audio">Audio ranges</a></li>
+      <li><a href="#preview">Preview</a></li>
+      <li><a href="#export">Export</a></li>
+      <li><a href="#reuse">Presets, batch and projects</a></li>
+      <li><a href="#needs">What you need</a></li>
+    </ol>
+  </nav>
+  <p class="note"><strong>You get ffmpeg yourself, or let Mashbox fetch it.</strong> Mashbox does not come with it. If it cannot find ffmpeg, it says so plainly and offers a Download ffmpeg button. <a href="#needs">What you need</a> tells you how to get it.</p>
+</div>
+
+<section class="stage" id="open" aria-labelledby="open-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">1 · Open</p>
+      <h2 id="open-h">Open a recording</h2>
+      <p>Open a video file. Mashbox works out whether it is an ordinary 2D video or a 360° video: first from the file's own 360° metadata, then from a 2:1 picture shape. If it guesses wrong, you tell it which to treat the file as.</p>
+      <ul>
+        <li>360° video is <strong>mono only</strong>. Mashbox does not handle stereo 360° video.</li>
+        <li>The recording is only read. The file you opened stays as it was.</li>
+        <li>Everything is set up on one strip under the picture: the trim handles, the waveform of the sound with its audio ranges, a bar for each filter, and a lane for each region and for the flat view.</li>
+      </ul>
+    </div>
+    <div class="stage-media">
+      <figure>
+        <img src="assets/img/editor-region.jpg" width="800" height="640" alt="The Mashbox editor with a demo clip open. A large preview on the left shows a round face made of mosaic blocks inside an orange outline. Under the preview are the trim handles and a strip with a sound waveform. On the right are a column of panel icons and the Regions panel.">
+        <figcaption>The editor: one large preview, the clip strip under it, and a panel at the right for what you are working on.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="stage sand" id="trim" aria-labelledby="trim-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">2 · Trim</p>
+      <h2 id="trim-h">Keep one stretch</h2>
+      <p>A <strong>trim</strong> is one in point and one out point. Drag the handles on the clip strip, or press “Start here” and “End here” at the playhead. There are no cuts in the middle and only one clip.</p>
+      <p>The trim is applied when the file is read, so the frames you cut away are never filtered and never written. Times of keyframes and ranges stay in the recording's own time, so trimming does not move them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="filters" aria-labelledby="filters-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">3 · Filter chain</p>
+      <h2 id="filters-h">Build a filter chain</h2>
+      <p>A <strong>filter</strong> is a named picture effect: chalk, graphite, manga, oil daub, wash, mosaic and others. The <strong>filter chain</strong> is the ordered list of filters applied to the video. You set each filter's parameters, and you can switch a filter off without removing it.</p>
+      <p>A filter can also have its own time range. Without one it applies to the whole video; with one, the picture passes that filter untouched outside it. Each filter has a bar of its own on the clip strip, and you drag its ends to set the range.</p>
+      <p>“Compare original” in the preview shows the unfiltered picture, so you can see what the chain does.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gallery">
+      <figure>
+        <img src="assets/img/filter-before.jpg" width="640" height="360" loading="lazy" alt="Before: a frame from an invented demo clip. A flat orange round face with two dark eyes on a blue-to-green gradient, and a black-and-white checkerboard screen at the upper right.">
+        <figcaption>Before</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/filter-chalk-after.jpg" width="640" height="360" loading="lazy" alt="The same frame with the Chalk filter: a pale, grainy ground with only thin dark outlines of the face, its eyes and the checkerboard.">
+        <figcaption>Chalk</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/filter-graphite-after.jpg" width="640" height="360" loading="lazy" alt="The same frame with the Graphite filter: a grey, pencil-shaded picture with fine hatching, the face outlined and the checkerboard drawn as a dark grid.">
+        <figcaption>Graphite</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/filter-manga-after.jpg" width="640" height="360" loading="lazy" alt="The same frame with the Manga filter: black and white only, made of small dots, with the face nearly white and the eyes solid black.">
+        <figcaption>Manga</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/filter-mosaic-after.jpg" width="640" height="360" loading="lazy" alt="The same frame with the Mosaic filter: the face and the checkerboard are made of large square blocks, so the eyes are only two darker blocks.">
+        <figcaption>Mosaic</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/filter-wash-after.jpg" width="640" height="360" loading="lazy" alt="The same frame with the Wash filter: watercolour-like patches of strong colour, the face a rounded orange shape with an ink outline and the checkerboard slightly warped.">
+        <figcaption>Wash</figcaption>
+      </figure>
+    </div>
+    <p class="source">Single frames from exported files of an invented demo clip, each with the filter's default settings. How much a filter hides depends on its settings: look at your own export before you rely on one.</p>
+  </div>
+</section>
+
+<section class="stage sand" id="regions" aria-labelledby="regions-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">4 · Regions</p>
+      <h2 id="regions-h">Say where the filters apply</h2>
+      <p>A <strong>region</strong> is an area you place yourself. Each region has a <strong>region mode</strong>:</p>
+      <ul>
+        <li><strong>Filter inside</strong> limits the filter chain to the region. The rest of the picture stays as it was.</li>
+        <li><strong>Keep original</strong> protects the region from the filter chain. Where regions overlap, keep original always wins.</li>
+      </ul>
+      <p>You add a region and place it by clicking on the picture. On a 360° video, “Add a region where I'm looking” starts it in the direction you are looking. You set its shape (ellipse or rectangle), size and soft edge with the fields in the panel. One picture can have up to eight regions, and you can switch any of them off.</p>
+      <p>A region can move. A <strong>keyframe</strong> records the region's position and size at one moment. Between two keyframes the region moves smoothly, and before the first and after the last it holds still. Mashbox does not follow anyone for you: if a person moves, you add keyframes.</p>
+      <p>On a 2D video a region sits in the frame. On a 360° video it sits on the sphere, with a direction and an angular size.</p>
+      <p class="aside"><strong>About the soft edge.</strong> A “filter inside” region fades out beyond its outline, so the filter reaches a little past it; a “keep original” region fades in inside its outline, so it never brings back original picture outside its outline. The soft edge therefore never leaves the rim of a filtered region unfiltered, while the rim of a protected area is partly filtered. For a hard edge, set the soft edge to 0, or make the region a little larger than what it protects.</p>
+    </div>
+    <div class="stage-media">
+      <figure>
+        <img src="assets/img/region-filter-inside.jpg" width="640" height="360" loading="lazy" alt="The demo frame with the Mosaic filter only inside an ellipse around the face. The face is made of blocks, while the gradient background and the checkerboard are untouched.">
+        <figcaption>Filter inside: the mosaic is limited to one ellipse round the face.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/region-keep-original.jpg" width="640" height="360" loading="lazy" alt="The demo frame in the black-and-white dotted Manga filter everywhere except a rectangle round the checkerboard at the upper right, which keeps its original picture with a pale blue edge.">
+        <figcaption>Keep original: Manga everywhere except a rectangle round the checkerboard. The pale blue edge there is the original background inside the rectangle.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="flat-view" aria-labelledby="flat-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">5 · Flat view</p>
+      <h2 id="flat-h">A 2D video from a 360° video</h2>
+      <p>For a 360° recording you can cut a <strong>flat view</strong>: an ordinary 2D video made by aiming a virtual camera into the sphere. You set where it looks (left and right, up and down, tilt) and how wide it sees. “Aim where I'm looking” copies the direction you are looking in the 360° preview.</p>
+      <p>The aim can have keyframes too, so the view can turn to follow a subject. A flat view with one keyframe is a fixed view.</p>
+      <p>Mashbox cuts first and filters afterwards, so the filter chain works on the flat picture. Regions stay on the sphere and are worked out for each pixel of the flat picture. The exported file is an ordinary 2D video and carries no 360° tag.</p>
+      <p>Spatial (ambisonic) sound is not rotated with the view. The sound of a flat view is the recording's sound as it is.</p>
+    </div>
+    <div class="stage-media">
+      <figure>
+        <img src="assets/img/flatview-equirect.jpg" width="1280" height="640" loading="lazy" alt="A frame of an invented 360° demo clip as it is stored, a wide 2:1 picture: a grid on a blue-to-green gradient with three orange round heads along the middle line.">
+        <figcaption>One frame of a 360° recording, as it is stored.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/flatview-cut.jpg" width="1280" height="720" loading="lazy" alt="A flat view cut from that frame by Mashbox: an ordinary 16:9 picture with one orange round head near the centre. The grid's vertical lines are straight, and the upper and lower horizontal lines curve gently.">
+        <figcaption>A flat view cut from the same frame, aimed slightly to the right of the centre.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/editor-flatview.jpg" width="800" height="800" loading="lazy" alt="The Mashbox editor with a 360° demo clip open and the Flat view panel showing: output shape and resolution, an “Aim where I'm looking” button, a field-of-view setting and a movement section for keyframes. The preview shows the flat view.">
+        <figcaption>The Flat view panel, with the preview switched to the flat view.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="stage sand" id="audio" aria-labelledby="audio-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">6 · Audio ranges</p>
+      <h2 id="audio-h">Treat stretches of the sound</h2>
+      <p>An <strong>audio range</strong> is a stretch of the recording, set by you, whose sound is treated. You add one at the playhead and adjust its ends on the waveform by dragging, with the arrow keys or with the numbers in the panel. There are three treatments:</p>
+      <ul>
+        <li><strong>Mute</strong> removes the sound.</li>
+        <li><strong>Bleep</strong> replaces it with a tone.</li>
+        <li><strong>Voice disguise</strong> changes the character of a voice while keeping the words, timing and intonation. A light setting shifts pitch and voice colour; a strong one resynthesises the voice from the speech. It makes a speaker harder to recognise. <strong>It is not reliable anonymisation</strong>, and it has not yet been tried on real speech. Mute and Bleep are the safe modes.</li>
+      </ul>
+      <p>The edges of a range fade over a few milliseconds just outside it, so no click is heard and nothing inside the range is left audible. Nothing is found for you: ranges exist only where you set them.</p>
+      <p>In the preview you can listen with the ranges applied, or to the original. Mute and Bleep sound there as they are written in the export. A voice disguise in the preview uses the same method and settings but is rendered differently, so it sounds alike without being identical to the export.</p>
+    </div>
+    <div class="stage-media">
+      <figure>
+        <img src="assets/img/editor-audio.jpg" width="800" height="640" loading="lazy" alt="The Mashbox editor with the Audio panel open. On the clip strip a waveform has one marked stretch labelled Mute, and the panel lists that range with its start and end times and a “What happens” choice.">
+        <figcaption>One audio range, set to Mute, drawn on the waveform and listed in the Audio panel.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="preview" aria-labelledby="preview-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">7 · Preview</p>
+      <h2 id="preview-h">Look at it live</h2>
+      <p>The preview shows the filter chain, regions and flat view as you edit. Its quality setting (Auto, Full, Half, Quarter) changes only the preview. Full is the faithful one; the smaller sizes approximate the look, because fine detail such as grain and thin lines is softer.</p>
+      <p>The preview is for looking, not for checking. <strong>Look at the exported file itself</strong> before you show it to anyone.</p>
+      <h3>Proxies</h3>
+      <p>If a recording is too heavy to play smoothly, or is in a file type the preview cannot open, Mashbox offers a <strong>proxy</strong>: a low-resolution copy used only for playback. It is made only when you click, is kept in the app's local cache folder, and can be deleted from the app. <strong>An export always reads the original</strong>, never a proxy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage sand" id="export" aria-labelledby="export-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">8 · Export</p>
+      <h2 id="export-h">Export a new file</h2>
+      <p>The Export panel first sums up what will be applied: how many filters, regions and audio ranges there are, and which filters cover only part of the video. It shows the encoder before the export starts, and names it again while it runs and afterwards.</p>
+      <ul>
+        <li>Mashbox uses the computer's <strong>hardware encoder when there is one</strong>. Otherwise it uses a software encoder and warns you that this is slower.</li>
+        <li>You choose H.264 or HEVC. A full 360° picture starts on HEVC and a flat view on H.264.</li>
+        <li>A 360° export is tagged as 360° video and must be saved as .mp4 or .mov. A flat view is never tagged.</li>
+        <li>The sound is re-encoded (AAC) over the trimmed stretch, with your audio ranges applied.</li>
+        <li>The file is written under a temporary name and renamed when it is complete, so a cancelled or failed export leaves no half-finished file under your chosen name.</li>
+        <li>A filter that this version of Mashbox does not know stops the export. It is never skipped quietly.</li>
+      </ul>
+    </div>
+    <div class="stage-media">
+      <figure>
+        <img src="assets/img/editor-export.jpg" width="800" height="800" loading="lazy" alt="The Mashbox editor with the Export panel open: output name and size, a list of applied edits (one filter, one region, one muted audio range), a choice between H.264 and HEVC, a line naming the encoder, and a button to choose a location and export.">
+        <figcaption>The Export panel before an export: what will be applied, the codec, and the encoder.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="reuse" aria-labelledby="reuse-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">9 · Reuse and save</p>
+      <h2 id="reuse-h">Presets, batch and projects</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Project</h3>
+        <p>A <strong>project</strong> is everything set up for one recording, saved as a project file (<code>.mashbox</code>) that you can open again. Opening one checks that the recording is still the same file. If it has moved, Mashbox asks you to find it. If it is a different recording, Mashbox does not apply the trim, filter ranges or audio ranges, and offers to open only the filters and regions. Mashbox asks before you close the window, quit or open something else while there are unsaved changes. Undo and redo work on all of these edits.</p>
+      </div>
+      <div class="card">
+        <h3>Preset</h3>
+        <p>A <strong>preset</strong> is a project without its video, trim, audio ranges and filter ranges, kept to be put on another recording. It holds the filter chain, regions, flat view and the two voice-disguise amounts. It never holds the video, its path, the trim or any ranges. Regions keep the positions they had where the preset was made.</p>
+      </div>
+      <div class="card">
+        <h3>Batch</h3>
+        <p>A batch puts one preset on many recordings and exports them one after another. A recording that cannot get everything the preset hides, for example regions of the wrong kind for it, is skipped with the reason, never exported with less hidden. Nothing is overwritten. Every file is exported whole with its sound as recorded, because a preset has no audio ranges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stage sand" id="needs" aria-labelledby="needs-h">
+  <div class="wrap">
+    <div class="stage-text">
+      <p class="eyebrow">Before you start</p>
+      <h2 id="needs-h">What you need</h2>
+      <ul>
+        <li><strong>A Mac or a Windows computer.</strong> Mashbox works on macOS and on Windows.</li>
+        <li><strong>ffmpeg and ffprobe, kept separate.</strong> Mashbox runs them as separate programs and does not bundle them. If they are missing, press <em>Download ffmpeg</em> on the page Mashbox shows: it fetches them from the vendor’s server (about 57 to 115 MB), only when you click and confirm. Otherwise Mashbox looks for them on the system's PATH (on a Mac also in the usual Homebrew and MacPorts folders) and says plainly if they are missing. You can also install them yourself: on a Mac, <code>brew install ffmpeg</code> installs both. On Windows, <code>winget install Gyan.FFmpeg</code> does.</li>
+        <li><strong>360° video must be mono.</strong></li>
+      </ul>
+      <p>Mashbox is an early release for macOS and Windows. How to get it, and what to expect when you open it, is on the <a href="download.html">download page</a>. How your data is handled is on the <a href="privacy.html">privacy page</a>.</p>
+      <p class="source">The pictures on this page show an invented demo clip. The editor pictures are screenshots of the editor with that clip open.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jacob Davidsen · Department of Culture and Communication, Aalborg University</p>
+    <p>This site sets no cookies and makes no requests to other sites.</p>
+  </div>
+</footer>
+</body>
+</html>

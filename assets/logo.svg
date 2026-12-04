@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Mashbox</title>
+  <!-- A 360 sphere (the video) with part of it pixelated (the filter): what Mashbox does. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a7cf4"/>
+      <stop offset="1" stop-color="#4437b8"/>
+    </linearGradient>
+    <clipPath id="ball"><circle cx="512" cy="512" r="270"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="270" fill="#ffffff" fill-opacity="0.12"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-opacity="0.85">
+    <ellipse cx="512" cy="512" rx="270" ry="96" stroke-width="34"/>
+    <ellipse cx="512" cy="512" rx="100" ry="270" stroke-width="34"/>
+  </g>
+  <!-- the pixelated part: blocks of averaged colour, as the Mosaic filter makes them -->
+  <g clip-path="url(#ball)">
+    <rect x="480" y="288" width="96" height="96" fill="#ffffff" fill-opacity="0.96"/>
+    <rect x="576" y="288" width="96" height="96" fill="#b8aefc" fill-opacity="0.9"/>
+    <rect x="672" y="288" width="96" height="96" fill="#ffd166" fill-opacity="1"/>
+    <rect x="480" y="384" width="96" height="96" fill="#b8aefc" fill-opacity="0.9"/>
+    <rect x="576" y="384" width="96" height="96" fill="#ffd166" fill-opacity="1"/>
+    <rect x="672" y="384" width="96" height="96" fill="#ffffff" fill-opacity="0.96"/>
+    <rect x="480" y="480" width="96" height="96" fill="#ffd166" fill-opacity="1"/>
+    <rect x="576" y="480" width="96" height="96" fill="#ffffff" fill-opacity="0.96"/>
+    <rect x="672" y="480" width="96" height="96" fill="#b8aefc" fill-opacity="0.9"/>
+    <rect x="480" y="576" width="96" height="96" fill="#ffffff" fill-opacity="0.96"/>
+    <rect x="576" y="576" width="96" height="96" fill="#b8aefc" fill-opacity="0.9"/>
+    <rect x="672" y="576" width="96" height="96" fill="#ffd166" fill-opacity="1"/>
+    <rect x="480" y="672" width="96" height="96" fill="#b8aefc" fill-opacity="0.9"/>
+    <rect x="576" y="672" width="96" height="96" fill="#ffd166" fill-opacity="1"/>
+    <rect x="672" y="672" width="96" height="96" fill="#ffffff" fill-opacity="0.96"/>
+  </g>
+  <circle cx="512" cy="512" r="270" fill="none" stroke="#ffffff" stroke-width="58"/>
+</svg>
