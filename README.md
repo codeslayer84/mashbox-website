@@ -22,9 +22,9 @@ gets, the unsigned-build steps, ffmpeg, the terms; it sends the visitor to the f
    people ask through the form on the front page, which writes an e-mail to Jacob, and Jacob sends them a link to the
    download by e-mail (the file is kept with a file-sharing service; its name is not on the site). Each download must
    contain `TERMS.txt`, and that file must be finished first: the site says "the terms of use come with the download"
-   and describes them as a personal permission for non-commercial research and teaching. The public repository
-   `codeslayer84/Mashbox-releases` carries no download under this model; its README (a draft is in
-   `~/Mashbox-website-notes/releases-README.md`, outside this folder on purpose) says so.
+   and describes them as a personal permission for non-commercial research and teaching. The repository
+   `codeslayer84/Mashbox-releases` was made private on 2026-12-04 and carries no download under this model; nothing on the site
+   links to it.
 2. **Create the repository** `codeslayer84/mashbox-website` on GitHub, public (Pages on a free account needs a public
    repository). The site's addresses are built on `https://codeslayer84.github.io/mashbox-website`; if the name
    changes, replace that address in all files (commands under "Replacing the values later").
