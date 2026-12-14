@@ -2,9 +2,8 @@
 
 The public website about Mashbox, in English only. Plain HTML and CSS, no build step, meant for GitHub Pages from
 the root of `main`. The pages sit at the root (no `en/` or `da/` folders). It holds no Mashbox source code: the
-app's repository is private and stays so. The plan is codeslayer84/mashbox#7. On 2026-12-04 Jacob decided to
-publish the site and the installers without waiting for AAU TTO (codeslayer84/mashbox#5); the source code stays
-private and unlicensed.
+app's source code is private and stays so. Since 2026-12-04 the site and the installers are public; the source code is
+not.
 
 To look at it locally, run `python3 -m http.server 8741` in this folder and open `http://127.0.0.1:8741/` (check
 first that the port is free). Opening `index.html` from the file system also works; all links are relative except
@@ -27,8 +26,8 @@ its footer.
    terms of use come with the download" and describes them as a personal permission for non-commercial research and
    teaching. GitHub adds "Source code" archives to every release; here they are this website, and the release notes
    and the download page say so. A new version is a new release with the same file-name pattern; change the file
-   names named on `access.html` if the version changes. The repository `codeslayer84/Mashbox-releases` (private since
-   2026-12-04) is not used; nothing on the site links to it.
+   names named on `access.html` if the version changes. The release of this repository is the only download; nothing
+   on the site links anywhere else for it.
 2. **Create the repository** `codeslayer84/mashbox-website` on GitHub, public (Pages on a free account needs a public
    repository). The site's addresses are built on `https://codeslayer84.github.io/mashbox-website`; if the name
    changes, replace that address in all files (commands under "Replacing the values later").
@@ -44,8 +43,7 @@ its footer.
    try a narrow window and the light and dark button.
 7. **Optional:** submit `https://codeslayer84.github.io/mashbox-website/sitemap.xml` in Google Search Console. A
    `robots.txt` cannot be served from the host root of a project site, so this is the only way to announce it.
-8. **Afterwards:** link the site from the releases README and the app's README if wanted, and update
-   codeslayer84/mashbox#7.
+8. **Afterwards:** link the site from the app's README if wanted.
 
 **Where the download is:** the GitHub Release of this repository, linked only from `access.html`.
 
