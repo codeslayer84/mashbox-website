@@ -1,0 +1,49 @@
+title: "Idea: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting something for Mashbox. Search the Ideas list first: if your idea is there, vote for it with its arrow and add what is missing, instead of posting a second copy.
+
+        **This post is public, under your GitHub name. Don't post recordings or anything about the people in them:** no clips, no screenshots of real people, no names of participants. Describe what you are trying to do, not who was filmed.
+
+        If something does not work, that is a problem, not an idea: write to jdavidsen@ikk.aau.dk instead, so it can be fixed without being discussed in public.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: The task, in your own words. For example, "hide the faces of people walking past in the background of a 360° recording".
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What gets in the way today?
+      description: What you do now in Mashbox, or in another program, and where it falls short.
+    validations:
+      required: false
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you imagine it working, if you have an idea. It is fine to leave this out.
+    validations:
+      required: false
+  - type: dropdown
+    id: video
+    attributes:
+      label: Which kind of video?
+      options:
+        - 2D video
+        - 360° video
+        - Both
+        - Not about the video
+    validations:
+      required: false
+  - type: checkboxes
+    id: nothing-identifying
+    attributes:
+      label: Before you post
+      options:
+        - label: This post contains no recording, screenshot, name or anything else that identifies a person.
+          required: true

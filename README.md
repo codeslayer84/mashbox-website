@@ -61,6 +61,11 @@ Features, tick Discussions, "Set up discussions". Then on the Discussions tab, t
 "Ideas" (open-ended discussion) and "Announcements"; the others can go. Give Ideas a description that says not to post
 recordings or anything that identifies a person.
 
+`.github/DISCUSSION_TEMPLATE/ideas.yml` is the form GitHub shows for a new post in Ideas (the file name must match the
+category's slug, `ideas`; rename it if the category is renamed). It asks what the person is trying to do, repeats the
+warning, and has a required tick box that the post identifies nobody. GitHub only uses it once Discussions is on and
+the file is on `main`. Like everything here it is also served by Pages; it says nothing that is not on the site.
+
 **What goes on the page.** Items come from the app's own issues, reworded for the public, and are plans, not
 promises: no dates, no speed figures, no named graphics cards or encoders. "In the early release" holds only what is
 in a release and was tried. Never on the page: anything about the source code, terms or licence work, third-party
