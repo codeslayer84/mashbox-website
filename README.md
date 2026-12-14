@@ -104,7 +104,7 @@ link with `id="apply-mail"`, so it is written once on each page that has the for
     panel `#14161D` is the hero, the form and the callouts. The app's violet (`#6c5ce7`, darkened to `#5646D4` for text on light
     paper) is the one accent: buttons on light paper, links, focus rings. On the dark bands the buttons are off-white, so the
     pictures carry the colour. Amber (the app's "keep original") is not used in the CSS; it appears only inside the pictures.
-    Green is only the dot of the "Now" tag. See the app's `src/styles.css`.
+    Green is only the dot of the "Now" tag. They are the colours of the app's own interface.
   - **Type.** Source Serif 4 at weight 600 for headings, IBM Plex Sans at 400 and 600 for the rest, nothing at 700. Labels
     (`.eyebrow`, `.tag`) are sentence case with no tracking. Single-sentence captions end without a period.
   - **Spacing and shape.** Spacing is on a 4px grid. Radii: 8 for controls and thumbnails (`--r-ctl`), 12 for cards, callouts
@@ -131,7 +131,7 @@ link with `id="apply-mail"`, so it is written once on each page that has the for
   ("This website") say so. If the counter is removed, put the "no requests to other sites" sentences back. No other
   analytics, no external fonts, no badges or images from other hosts.
 - Caching: GitHub Pages lets browsers keep files for 10 minutes, so every page loads `site.css` and the scripts with
-  the same `?v=2026121401`. Change that value in every file (search for `?v=`; the script above lists them) whenever
+  the same `?v=2026121402`. Change that value in every file (search for `?v=`; the script above lists them) whenever
   the CSS or a script changes.
 - `sitemap.xml` lists the six pages without language alternates, with `lastmod` 2026-12-14. Update `lastmod` when a
   page changes.
