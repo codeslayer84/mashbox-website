@@ -13,7 +13,7 @@
 
 cd "$(dirname "$0")/.." || exit 2
 FINAL=0; [ "$1" = "--final" ] && FINAL=1
-PAGES="index.html how-it-works.html privacy.html about.html access.html"
+PAGES="index.html how-it-works.html privacy.html about.html access.html roadmap.html"
 problems=0
 fail() { echo "  PROBLEM: $1"; problems=$((problems + 1)); }
 
@@ -35,7 +35,7 @@ for ph in BASE-URL CONTACT-ADDRESS; do
 done
 
 echo "== Is each placeholder used the way the pages expect? =="
-# BASE-URL: canonical, og:url and og:image on each page (3 lines), 5 <loc> lines in the sitemap, 5 links in 404.html.
+# BASE-URL: canonical, og:url and og:image on each page (3 lines), one <loc> line per page in the sitemap, 5 links in 404.html.
 # These counts hold both before the replacement (the literal placeholder) and after it (the base address), because
 # they are counted by the tag that carries the address, not by the placeholder text.
 for p in $PAGES; do
@@ -57,7 +57,8 @@ nb=$(echo "$bases" | grep -c . | tr -d ' '); uniq_bases=$(echo "$bases" | grep .
 [ "$uniq_bases" = 1 ] || fail "the pages use $uniq_bases different base addresses"
 base=$(echo "$bases" | grep . | sort -u | head -1)
 
-locs=$(grep -c '<loc>' sitemap.xml); [ "$locs" = 5 ] || fail "sitemap.xml has $locs <loc> lines, expected 5"
+npages=$(echo $PAGES | wc -w | tr -d ' ')
+locs=$(grep -c '<loc>' sitemap.xml); [ "$locs" = "$npages" ] || fail "sitemap.xml has $locs <loc> lines, expected $npages"
 for p in $PAGES; do
   want=$(sed -n 's|.*<link rel="canonical" href="\([^"]*\)">.*|\1|p' "$p")
   grep -q "<loc>$want</loc>" sitemap.xml || fail "sitemap.xml has no <loc> equal to $p's canonical ($want)"
@@ -70,9 +71,9 @@ rel404=$(grep -c '\(href\|src\)="\(assets/\|index.html\)' 404.html)
 [ "$rel404" = 0 ] || fail "404.html still has $rel404 relative link(s)"
 echo "  404.html: $n404 absolute link(s), no relative ones"
 
-# CONTACT-ADDRESS: the apply-mail link (href and text) on index and about, and the question link on privacy and access: 2 each.
+# CONTACT-ADDRESS: the apply-mail link (href and text) on index and about, and the question link on privacy, access and roadmap.
 addr=""
-for p in index.html about.html privacy.html access.html; do
+for p in index.html about.html privacy.html access.html roadmap.html; do
   m=$(sed -n 's|.*href="mailto:\([^"]*\)".*|\1|p' "$p" | sort -u)
   t=$(grep -c "mailto:" "$p")
   [ "$(echo "$m" | grep -c .)" = 1 ] || fail "$p: mail links point at different addresses: $(echo "$m" | tr '\n' ' ')"
@@ -82,6 +83,16 @@ $m"
 done
 [ "$(echo "$addr" | grep . | sort -u | grep -c .)" = 1 ] || fail "the pages use different contact addresses"
 grep -q 'id="apply-mail"' index.html && grep -q 'id="apply-mail"' about.html || fail "index.html and about.html must each have the link with id apply-mail (assets/apply.js reads the address from it)"
+
+echo
+echo "== The same links in every page's header and footer? =="
+for p in $PAGES; do
+  for target in how-it-works.html privacy.html about.html roadmap.html access.html 'index.html#apply'; do
+    n=$(grep -c "href=\"$target\"" "$p")
+    [ "$n" -ge 2 ] || fail "$p: $n link(s) to $target, expected one in the header and one in the footer"
+  done
+done
+echo "  checked $npages pages"
 
 echo
 echo "== One ?v= value on every stylesheet and script? =="

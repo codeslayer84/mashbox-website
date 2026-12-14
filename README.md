@@ -14,7 +14,9 @@ those of `404.html`, which asks the real address for its styling, so it looks un
 
 `index.html` (front page, with a download section and the contact form), `access.html` (the download page: what a
 person gets, the unsigned-build steps, ffmpeg, the terms, and the one link to the release on GitHub), `how-it-works.html`,
-`privacy.html`, `about.html` and `404.html`. `sitemap.xml` lists the first five.
+`privacy.html`, `about.html`, `roadmap.html` (what is planned, with a link to the Ideas list in GitHub Discussions) and
+`404.html`. `sitemap.xml` lists all but the 404 page. Every page except `404.html` has the same links in its header and
+its footer.
 
 ## Publishing day (all of it is Jacob's; none of it has been done)
 
@@ -36,7 +38,7 @@ person gets, the unsigned-build steps, ffmpeg, the terms, and the one link to th
 4. **Commit and push** to `main` (this folder has `git init` done, nothing committed and no remote).
 5. **Enable Pages:** repository Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`. The first
    build takes a minute or two. `.nojekyll` is already in the root.
-6. **Check the real address:** open `https://codeslayer84.github.io/mashbox-website/` and click through the five
+6. **Check the real address:** open `https://codeslayer84.github.io/mashbox-website/` and click through the six
    pages; open `https://codeslayer84.github.io/mashbox-website/no-such-page` and see that the 404 page is styled and
    its button leads to the front page; open `access.html` and press its "Go to the downloads on GitHub" button (it should open the release with the three installers);
    try a narrow window and the light and dark button.
@@ -46,6 +48,25 @@ person gets, the unsigned-build steps, ffmpeg, the terms, and the one link to th
    codeslayer84/mashbox#7.
 
 **Where the download is:** the GitHub Release of this repository, linked only from `access.html`.
+
+## The roadmap (`roadmap.html`, added 2026-12-14)
+
+Suggestions and votes are in GitHub Discussions on this repository, category "Ideas"; the page is kept by hand and
+links to `https://github.com/codeslayer84/mashbox-website/discussions/categories/ideas`. Nothing is embedded: no
+script, iframe or image from GitHub, only that link, worded like the download page's ("This site loads nothing from
+GitHub until you click the link"); `privacy.html` ("This website") says what a visit to GitHub means.
+
+**Turning on Discussions is Jacob's (not done yet; until then the page's link is a GitHub 404):** Settings, General,
+Features, tick Discussions, "Set up discussions". Then on the Discussions tab, the pencil next to Categories: keep
+"Ideas" (open-ended discussion) and "Announcements"; the others can go. Give Ideas a description that says not to post
+recordings or anything that identifies a person.
+
+**What goes on the page.** Items come from the app's own issues, reworded for the public, and are plans, not
+promises: no dates, no speed figures, no named graphics cards or encoders. "In the early release" holds only what is
+in a release and was tried. Never on the page: anything about the source code, terms or licence work, third-party
+notices, build or test internals, or security details of the app. When an Ideas
+discussion matches an item, link it from the item. A suggestion that arrives by e-mail may be added without the
+sender's name. Move items when they move, and change `lastmod` for `roadmap.html` in `sitemap.xml`.
 
 ## The two values that were placeholders (replaced 2026-12-04)
 
@@ -59,7 +80,7 @@ scripts/check-placeholders.sh --final    # the same, and fails while a placehold
 ```
 
 The script changes nothing. It checks that each page's canonical link equals its `og:url`, that `og:image` ends in
-`/assets/img/og.jpg` on the same base, that `sitemap.xml` lists exactly the five canonical addresses, that `404.html`
+`/assets/img/og.jpg` on the same base, that `sitemap.xml` lists exactly the six canonical addresses, that `404.html`
 has no relative links, that all pages use one contact address, and that only one `?v=` value is in use.
 
 ### Replacing the values later
@@ -109,7 +130,7 @@ link with `id="apply-mail"`, so it is written once on each page that has the for
 - Caching: GitHub Pages lets browsers keep files for 10 minutes, so every page loads `site.css` and the scripts with
   the same `?v=2026121401`. Change that value in every file (search for `?v=`; the script above lists them) whenever
   the CSS or a script changes.
-- `sitemap.xml` lists the five pages without language alternates, with `lastmod` 2026-12-14. Update `lastmod` when a
+- `sitemap.xml` lists the six pages without language alternates, with `lastmod` 2026-12-14. Update `lastmod` when a
   page changes.
 - Accessibility: one `h1` per page and headings in order; the skip link; a visible focus ring on every control; the
   before/after slider on the keyboard (arrow keys, Shift for bigger steps, Home and End); no sideways scroll at 375 px

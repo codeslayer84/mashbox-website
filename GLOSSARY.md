@@ -69,6 +69,12 @@ _Avoid_: Get access, Ask for access, on request
 **Contact**:
 The form at the end of the front page and the About page, and the address. It is for questions, problems and feedback, not for asking permission to use Mashbox.
 
+**Roadmap**:
+The page `roadmap.html`: being worked on, planned, not decided, and in the early release. Items are plans, never
+promises or dates. Suggestions and votes are in GitHub Discussions, category "Ideas"; say "suggest a feature" and
+"vote", and say that posting or voting needs a GitHub account and is public.
+_Avoid_: Coming soon, will be released, feature requests
+
 **Recording**:
 The video file the user opens. "Video" is fine in general text.
 
