@@ -12,19 +12,21 @@ those of `404.html`, which asks the real address for its styling, so it looks un
 
 ## Pages
 
-`index.html` (front page, with an access section and the form for asking for access), `access.html` (what a person
-gets, the unsigned-build steps, ffmpeg, the terms; it sends the visitor to the form), `how-it-works.html`,
+`index.html` (front page, with a download section and the contact form), `access.html` (the download page: what a
+person gets, the unsigned-build steps, ffmpeg, the terms, and the one link to the release on GitHub), `how-it-works.html`,
 `privacy.html`, `about.html` and `404.html`. `sitemap.xml` lists the first five.
 
 ## Publishing day (all of it is Jacob's; none of it has been done)
 
-1. **Access is by request (Jacob, 2026-12-04, later the same day).** There is no public download and no link to one:
-   people ask through the form on the front page, which writes an e-mail to Jacob, and Jacob sends them a link to the
-   download by e-mail (the file is kept with a file-sharing service; its name is not on the site). Each download must
-   contain `TERMS.txt`, and that file must be finished first: the site says "the terms of use come with the download"
-   and describes them as a personal permission for non-commercial research and teaching. The repository
-   `codeslayer84/Mashbox-releases` was made private on 2026-12-04 and carries no download under this model; nothing on the site
-   links to it.
+1. **The installers are a public GitHub Release of this repository (Jacob, 2026-12-14).** From 2026-12-04 to
+   2026-12-14 access was by request and the link went out by e-mail; that is over. `access.html` links
+   `https://github.com/codeslayer84/mashbox-website/releases/latest`, which holds the macOS `.dmg` (Apple chip), the
+   Windows `-setup.exe` and `.msi`, and `SHA256SUMS.txt`. Each build must contain `TERMS.txt`: the site says "the
+   terms of use come with the download" and describes them as a personal permission for non-commercial research and
+   teaching. GitHub adds "Source code" archives to every release; here they are this website, and the release notes
+   and the download page say so. A new version is a new release with the same file-name pattern; change the file
+   names named on `access.html` if the version changes. The repository `codeslayer84/Mashbox-releases` (private since
+   2026-12-04) is not used; nothing on the site links to it.
 2. **Create the repository** `codeslayer84/mashbox-website` on GitHub, public (Pages on a free account needs a public
    repository). The site's addresses are built on `https://codeslayer84.github.io/mashbox-website`; if the name
    changes, replace that address in all files (commands under "Replacing the values later").
@@ -36,14 +38,14 @@ gets, the unsigned-build steps, ffmpeg, the terms; it sends the visitor to the f
    build takes a minute or two. `.nojekyll` is already in the root.
 6. **Check the real address:** open `https://codeslayer84.github.io/mashbox-website/` and click through the five
    pages; open `https://codeslayer84.github.io/mashbox-website/no-such-page` and see that the 404 page is styled and
-   its button leads to the front page; open `access.html` and press its "Ask for access" button (it should reach the form on the front page);
+   its button leads to the front page; open `access.html` and press its "Go to the downloads on GitHub" button (it should open the release with the three installers);
    try a narrow window and the light and dark button.
 7. **Optional:** submit `https://codeslayer84.github.io/mashbox-website/sitemap.xml` in Google Search Console. A
    `robots.txt` cannot be served from the host root of a project site, so this is the only way to announce it.
 8. **Afterwards:** link the site from the releases README and the app's README if wanted, and update
    codeslayer84/mashbox#7.
 
-**Where the download is:** nowhere on the site. The page names no file, no host and no link; the person gets the link by e-mail.
+**Where the download is:** the GitHub Release of this repository, linked only from `access.html`.
 
 ## The two values that were placeholders (replaced 2026-12-04)
 
@@ -107,7 +109,7 @@ link with `id="apply-mail"`, so it is written once on each page that has the for
 - Caching: GitHub Pages lets browsers keep files for 10 minutes, so every page loads `site.css` and the scripts with
   the same `?v=2026121401`. Change that value in every file (search for `?v=`; the script above lists them) whenever
   the CSS or a script changes.
-- `sitemap.xml` lists the five pages without language alternates, with `lastmod` 2026-12-04. Update `lastmod` when a
+- `sitemap.xml` lists the five pages without language alternates, with `lastmod` 2026-12-14. Update `lastmod` when a
   page changes.
 - Accessibility: one `h1` per page and headings in order; the skip link; a visible focus ring on every control; the
   before/after slider on the keyboard (arrow keys, Shift for bigger steps, Home and End); no sideways scroll at 375 px

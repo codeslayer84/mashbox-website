@@ -62,11 +62,12 @@ _Avoid_: Template, profile
 
 ## Wording of the site itself
 
-**Get access / Ask for access**:
-Mashbox is shared on request (decided 2026-12-04): there is no public download and no link to one. The call to action is "Ask for access"; the visitor writes through the form, and a link to the download is sent by e-mail. Never offer "download", "get it" or "install" as a link or call to action, and never "free" or "supported". The page may say a download exists and what it is like (unsigned, for Macs with an Apple chip).
+**Download**:
+Since 2026-12-14 the installers are public (Jacob's decision; before that, from 2026-12-04, access was by request and the link went out by e-mail). They are a GitHub Release of this repository, and the site links `releases/latest`. The call to action is "Download" and it leads to `access.html` first (the file name is kept because e-mails sent earlier link to it), which says what to expect; only that page links to GitHub. Never "free" (the terms of use say nothing about price), never "supported", never "install now" without the unsigned warning nearby. The release's automatic "Source code" archives are this website, not Mashbox, and the download page says so.
+_Avoid_: Get access, Ask for access, on request
 
 **Contact**:
-The address, and the same form: questions and problems go there too.
+The form at the end of the front page and the About page, and the address. It is for questions, problems and feedback, not for asking permission to use Mashbox.
 
 **Recording**:
 The video file the user opens. "Video" is fine in general text.
