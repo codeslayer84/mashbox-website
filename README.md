@@ -73,11 +73,23 @@ link with `id="apply-mail"`, so it is written once on each page that has the for
 
 ## Conventions
 
-- `assets/site.css`: the app's own palette (near-black panel `#14161D`, violet accent from `#6c5ce7`, amber for
-  "keep original"; see the app's `src/styles.css`). The site starts light; a button in the header switches to dark,
-  remembered in the browser's localStorage under `mashbox-site-theme` (`assets/theme.js`). Source Serif 4 and
-  IBM Plex Sans are served from `assets/fonts/` (SIL Open Font License, licence texts beside them), the same files
-  as the Draftline site, so no visitor is sent to Google. No cookies.
+- `assets/site.css` (reworked 2026-12-12 to remove the look of a generated template; the rules below are what to keep):
+  - **Colour.** Neutral paper surfaces and hairlines (`rgba` of the text colour at 10 to 12 %), no violet tint. The app's near-black
+    panel `#14161D` is the hero, the form and the callouts. The app's violet (`#6c5ce7`, darkened to `#5646D4` for text on light
+    paper) is the one accent: buttons on light paper, links, focus rings. On the dark bands the buttons are off-white, so the
+    pictures carry the colour. Amber (the app's "keep original") is not used in the CSS; it appears only inside the pictures.
+    Green is only the dot of the "Now" tag. See the app's `src/styles.css`.
+  - **Type.** Source Serif 4 at weight 600 for headings, IBM Plex Sans at 400 and 600 for the rest, nothing at 700. Labels
+    (`.eyebrow`, `.tag`) are sentence case with no tracking. Single-sentence captions end without a period.
+  - **Spacing and shape.** Spacing is on a 4px grid. Radii: 8 for controls and thumbnails (`--r-ctl`), 12 for cards, callouts
+    and large pictures (`--r-box`). Cards are hairline boxes, not coloured stripes. Transitions name their properties
+    (colour, background, border, transform) and use one curve (`--ease`).
+  - **Signature.** A dashed outline, like a region's outline in the app, marks a statement the reader should not miss
+    (`.note`, `.aside`, `.fp-warn`). Use it for nothing else.
+  - The site starts light; a button in the header switches to dark, remembered in the browser's localStorage under
+    `mashbox-site-theme` (`assets/theme.js`). The fonts (`source-serif-4-latin-600-normal.woff2` and the Plex 400, 400 italic
+    and 600 files) are served from `assets/fonts/` (SIL Open Font License, licence texts beside them), the same fontsource
+    packages as the Draftline site, so no visitor is sent to Google. No cookies.
 - `assets/logo.svg` is the app's logo (copied from the Mashbox repository); `assets/img/icon-192.png` is a 192 px
   rendering of it (made with macOS `qlmanage -t -s 192`). `assets/img/` otherwise holds the pictures: stills from
   an invented demo clip exported by Mashbox itself, four screenshots of the editor, and `og.jpg` (1200×630, the
@@ -93,7 +105,7 @@ link with `id="apply-mail"`, so it is written once on each page that has the for
   ("This website") say so. If the counter is removed, put the "no requests to other sites" sentences back. No other
   analytics, no external fonts, no badges or images from other hosts.
 - Caching: GitHub Pages lets browsers keep files for 10 minutes, so every page loads `site.css` and the scripts with
-  the same `?v=2026120401`. Change that value in every file (search for `?v=`; the script above lists them) whenever
+  the same `?v=2026121401`. Change that value in every file (search for `?v=`; the script above lists them) whenever
   the CSS or a script changes.
 - `sitemap.xml` lists the five pages without language alternates, with `lastmod` 2026-12-04. Update `lastmod` when a
   page changes.
